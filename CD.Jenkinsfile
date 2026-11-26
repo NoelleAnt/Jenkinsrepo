@@ -28,7 +28,7 @@ pipeline {
         script {
           def jobParts = env.JOB_NAME.tokenize('/')
           def folderPrefix = jobParts.size() > 1 ? jobParts.dropRight(1).join('/') : ''
-          def mainJob = folderPrefix ? "${folderPrefix}/Jenkinsrepo/main" : 'Jenkinsrepo/main'
+          def mainJob = folderPrefix ? "${folderPrefix}/Jenkinsrepo-CI/main" : 'Jenkinsrepo-CI/main'
 
           copyArtifacts(
             projectName: mainJob,
