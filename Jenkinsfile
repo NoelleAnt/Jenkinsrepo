@@ -83,7 +83,7 @@ pipeline {
       when { branch 'main' }
       steps {
         sh 'tar -czf react-app-${BUILD_NUMBER}.tar.gz dist Dockerfile nginx.conf'
-        archiveArtifacts artifacts: 'react-app-${BUILD_NUMBER}.tar.gz',
+        archiveArtifacts artifacts: "react-app-${BUILD_NUMBER}.tar.gz",
                          fingerprint: true
       }
     }
