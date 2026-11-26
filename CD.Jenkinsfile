@@ -72,8 +72,16 @@ pipeline {
     stage('Verify Deployment') {
       steps {
         script {
+          def containerName = "react-app-${params.ENVIRONMENT.toLowerCase()}".toString()
+          sh """
+            for i in 1 2 3 4 5 6 7 8 9 10; do
+              docker exec ${containerName} sh -c 'wget -q -O - http://127.0.0.1/ | grep -q "Grade Calculator"' && exit 0
+              sleep 2
+            done
+            exit 1
+          """
           def port = [DEV: '8081', TEST: '8082', ACC: '8083', PROD: '8084'][params.ENVIRONMENT]
-          sh "for i in 1 2 3 4 5 6 7 8 9 10; do curl -fsS http://127.0.0.1:${port}/ >/dev/null && exit 0; sleep 2; done; exit 1"
+          echo "Application: http://localhost:${port}"
         }
       }
     }
