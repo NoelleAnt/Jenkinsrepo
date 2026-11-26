@@ -4,26 +4,26 @@ import { describe, expect, it } from 'vitest';
 import App, { calculateGrade } from './App';
 
 describe('calculateGrade', () => {
-  it('returns an A for a valid high score', () => {
-    expect(calculateGrade(95)).toEqual({
-      valid: true,
-      letter: 'A',
-      message: 'Excellent work!',
-    });
+  it.each([
+    [95, 'A', 'Excellent work!'],
+    [80, 'B', 'Great job!'],
+    [72, 'C', 'Good work.'],
+    [60, 'D', 'You passed.'],
+    [42, 'F', 'Keep practicing.'],
+  ])('returns %s as grade %s', (score, letter, message) => {
+    expect(calculateGrade(score)).toEqual({ valid: true, letter, message });
   });
 
-  it('returns a passing alternative outcome for a middle score', () => {
-    expect(calculateGrade(72)).toEqual({
-      valid: true,
-      letter: 'C',
-      message: 'Good work.',
-    });
-  });
-
-  it('rejects an invalid score outside the accepted boundary', () => {
-    expect(calculateGrade(101).valid).toBe(false);
-    expect(calculateGrade(-1).letter).toBe('Invalid');
-  });
+  it.each([101, -1, Number.NaN, '85'])(
+    'rejects invalid or non-numeric score %s',
+    (score) => {
+      expect(calculateGrade(score)).toEqual({
+        valid: false,
+        letter: 'Invalid',
+        message: 'Enter a score from 0 to 100.',
+      });
+    },
+  );
 });
 
 describe('Grade Calculator UI', () => {

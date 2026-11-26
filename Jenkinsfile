@@ -21,7 +21,7 @@ pipeline {
       }
     }
 
-    stage('Generate Coverage') {
+    stage('Coverage') {
       steps {
         sh 'npm run test:coverage'
       }
